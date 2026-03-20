@@ -27,7 +27,7 @@ export const useExtensionStore = defineStore("extension", () => {
     const extension = extensions.value.find((ext) => ext.id === id);
     if (!extension) return;
 
-    const newIsActive = extension.isActive === true ? true : false;
+    const newIsActive = !extension.isActive;
 
     try {
       await axios.patch(`${API_URL}/${id}`, { isActive: newIsActive });
@@ -44,7 +44,7 @@ export const useExtensionStore = defineStore("extension", () => {
 
     try {
       await axios.delete(`${API_URL}/${id}`);
-      extensions.value = extensions.value.filter((ext) => ext.id === id);
+      extensions.value = extensions.value.filter((ext) => ext.id !== id);
     } catch (err) {
       error.value = "Gagal menghapus ekstensi";
       console.error(err);

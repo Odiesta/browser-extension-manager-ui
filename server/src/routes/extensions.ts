@@ -148,7 +148,7 @@ router.delete("/:id", (req: Request, res: Response) => {
     return res.status(404).json({ error: "Extension not found" });
   }
 
-  extensions.splice(index, 1);
+  extensions.filter((ext) => ext.id !== id);
   res.json({ message: "Extension deleted successfully" });
 });
 
