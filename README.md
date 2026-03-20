@@ -1,100 +1,327 @@
-# Frontend Mentor - Browser extensions manager UI
+# Browser Extension Manager - Full Stack Application
 
-![Design preview for the Browser extensions manager UI coding challenge](./preview.jpg)
+![Browser Extension Manager UI](./preview.jpg)
 
-## Welcome! 👋
+A modern, full-stack browser extension management application built with Vue 3, Node.js, and TypeScript. This project implements a responsive UI for managing browser extensions with dark mode support, filtering capabilities, and real-time state management.
 
-Thanks for checking out this front-end coding challenge.
+## 🚀 Features
 
-[Frontend Mentor](https://www.frontendmentor.io) challenges help you improve your coding skills by building realistic projects.
+### Frontend (Vue 3)
 
-**To do this challenge, you need a basic understanding of HTML, CSS and JavaScript.**
+- **Dark Mode Toggle**: Switch between light and dark themes with system preference detection
+- **Extension Filtering**: Filter extensions by status (All, Active, Inactive)
+- **Real-time Updates**: Toggle extension activation status with immediate UI feedback
+- **Responsive Design**: Mobile-first responsive layout using Tailwind CSS
+- **Type Safety**: Full TypeScript integration with strict typing
+- **State Management**: Centralized state using Pinia store
+- **Component Architecture**: Modular Vue components with Composition API
 
-## The challenge
+### Backend (Node.js/Express)
 
-Your challenge is to build out this browser extension manager UI and get it looking as close to the design as possible.
+- **RESTful API**: Complete CRUD operations for extensions
+- **CORS Configuration**: Secure cross-origin requests from frontend
+- **Mock Database**: In-memory data storage with UUID generation
+- **TypeScript**: Full TypeScript support for backend development
 
-You can use any tools you like to help you complete the challenge. So if you've got something you'd like to practice, feel free to give it a go.
+## 🛠 Tech Stack
 
-We provide the data for the extensions in a local `data.json` file. So you can use that to add the data dynamically if you choose.
+### Frontend
 
-Your users should be able to:
+- **Framework**: Vue 3 (Composition API)
+- **Build Tool**: Vite
+- **Styling**: Tailwind CSS v4
+- **State Management**: Pinia
+- **HTTP Client**: Axios
+- **Language**: TypeScript
+- **Font**: Noto Sans (Google Fonts)
 
-- Toggle extensions between active and inactive states
-- Filter active and inactive extensions
-- Remove extensions from the list
-- Select their color theme
-- View the optimal layout for the interface depending on their device's screen size
-- See hover and focus states for all interactive elements on the page
+### Backend
 
-Want some support on the challenge? [Join our community](https://www.frontendmentor.io/community) and ask questions in the **#help** channel.
+- **Runtime**: Node.js
+- **Framework**: Express.js
+- **Language**: TypeScript
+- **CORS**: CORS middleware
+- **Development**: Nodemon for hot reload
+- **UUID**: UUID generation for unique IDs
 
-## Where to find everything
+## 📁 Project Structure
 
-Your task is to build out the project to the designs inside the `/design` folder. You will find both a mobile and a desktop version of the design.
+```
+browser-extension-manager/
+├── client/                    # Vue 3 Frontend
+│   ├── src/
+│   │   ├── components/        # Vue components
+│   │   │   ├── ExtensionCard.vue
+│   │   │   ├── ExtensionList.vue
+│   │   │   └── ...
+│   │   ├── composables/       # Vue composables
+│   │   │   └── useDarkTheme.ts
+│   │   ├── stores/           # Pinia stores
+│   │   │   └── useExtensionStore.ts
+│   │   ├── types/            # TypeScript interfaces
+│   │   │   └── extension.ts
+│   │   ├── App.vue           # Main application component
+│   │   ├── main.ts           # Application entry point
+│   │   └── style.css         # Global styles with Tailwind
+│   ├── public/               # Static assets
+│   │   └── assets/images/    # Extension logos and icons
+│   ├── index.html            # HTML template
+│   ├── package.json          # Frontend dependencies
+│   └── vite.config.ts        # Vite configuration
+│
+├── server/                   # Node.js Backend
+│   ├── src/
+│   │   ├── routes/          # API routes
+│   │   │   └── extensions.ts
+│   │   └── index.ts         # Server entry point
+│   ├── package.json         # Backend dependencies
+│   └── tsconfig.json        # TypeScript configuration
+│
+├── README.md                # Project documentation
+├── style-guide.md          # Design specifications
+└── preview.jpg             # Project preview image
+```
 
-The designs are in JPG static format. Using JPGs will mean that you'll need to use your best judgment for styles such as `font-size`, `padding` and `margin`.
+## 🚦 Getting Started
 
-If you would like the Figma design file to gain experience using professional tools and build more accurate projects faster, you can [subscribe as a PRO member](https://www.frontendmentor.io/pro).
+### Prerequisites
 
-All the required assets for this project are in the `/assets` folder. The images are already exported for the correct screen size and optimized.
+- Node.js (v18 or higher)
+- npm or yarn
 
-We also include variable and static font files for the required fonts for this project. You can choose to either link to Google Fonts or use the local font files to host the fonts yourself. Note that we've removed the static font files for the font weights that aren't needed for this project.
+### Installation
 
-There is also a `style-guide.md` file containing the information you'll need, such as color palette and fonts.
+1. **Clone the repository**
 
-## Building your project
+   ```bash
+   git clone <repository-url>
+   cd browser-extension-manager
+   ```
 
-Feel free to use any workflow that you feel comfortable with. Below is a suggested process, but do not feel like you need to follow these steps:
+2. **Install backend dependencies**
 
-1. Initialize your project as a public repository on [GitHub](https://github.com/). Creating a repo will make it easier to share your code with the community if you need help. If you're not sure how to do this, [have a read-through of this Try Git resource](https://try.github.io/).
-2. Configure your repository to publish your code to a web address. This will also be useful if you need some help during a challenge as you can share the URL for your project with your repo URL. There are a number of ways to do this, and we provide some recommendations below.
-3. Look through the designs to start planning out how you'll tackle the project. This step is crucial to help you think ahead for CSS classes to create reusable styles.
-4. Before adding any styles, structure your content with HTML. Writing your HTML first can help focus your attention on creating well-structured content.
-5. Write out the base styles for your project, including general content styles, such as `font-family` and `font-size`.
-6. Start adding styles to the top of the page and work down. Only move on to the next section once you're happy you've completed the area you're working on.
+   ```bash
+   cd server
+   npm install
+   ```
 
-## Deploying your project
+3. **Install frontend dependencies**
+   ```bash
+   cd ../client
+   npm install
+   ```
 
-As mentioned above, there are many ways to host your project for free. Our recommend hosts are:
+### Running the Application
 
-- [GitHub Pages](https://pages.github.com/)
-- [Vercel](https://vercel.com/)
-- [Netlify](https://www.netlify.com/)
+1. **Start the backend server** (from `/server` directory)
 
-You can host your site using one of these solutions or any of our other trusted providers. [Read more about our recommended and trusted hosts](https://medium.com/frontend-mentor/frontend-mentor-trusted-hosting-providers-bf000dfebe).
+   ```bash
+   npm run dev
+   ```
 
-## Create a custom `README.md`
+   Server runs on: `http://localhost:3000`
 
-We strongly recommend overwriting this `README.md` with a custom one. We've provided a template inside the [`README-template.md`](./README-template.md) file in this starter code.
+2. **Start the frontend development server** (from `/client` directory)
 
-The template provides a guide for what to add. A custom `README` will help you explain your project and reflect on your learnings. Please feel free to edit our template as much as you like.
+   ```bash
+   npm run dev
+   ```
 
-Once you've added your information to the template, delete this file and rename the `README-template.md` file to `README.md`. That will make it show up as your repository's README file.
+   Frontend runs on: `http://localhost:5173`
 
-## Submitting your solution
+3. **Open your browser** and navigate to `http://localhost:5173`
 
-Submit your solution on the platform for the rest of the community to see. Follow our ["Complete guide to submitting solutions"](https://medium.com/frontend-mentor/a-complete-guide-to-submitting-solutions-on-frontend-mentor-ac6384162248) for tips on how to do this.
+## 📡 API Endpoints
 
-Remember, if you're looking for feedback on your solution, be sure to ask questions when submitting it. The more specific and detailed you are with your questions, the higher the chance you'll get valuable feedback from the community.
+| Method | Endpoint              | Description                |
+| ------ | --------------------- | -------------------------- |
+| GET    | `/api/extensions`     | Fetch all extensions       |
+| GET    | `/api/extensions/:id` | Fetch a specific extension |
+| POST   | `/api/extensions`     | Create a new extension     |
+| PATCH  | `/api/extensions/:id` | Update extension status    |
+| DELETE | `/api/extensions/:id` | Remove an extension        |
 
-## Sharing your solution
+### Example Extension Object
 
-There are multiple places you can share your solution:
+```json
+{
+  "id": "uuid-string",
+  "logo": "./assets/images/logo-devlens.svg",
+  "name": "DevLens",
+  "description": "Quickly inspect page layouts and visualize element boundaries.",
+  "isActive": true
+}
+```
 
-1. Share your solution page in the **#finished-projects** channel of our [community](https://www.frontendmentor.io/community).
-2. Tweet [@frontendmentor](https://twitter.com/frontendmentor) and mention **@frontendmentor**, including the repo and live URLs in the tweet. We'd love to take a look at what you've built and help share it around.
-3. Share your solution on other social channels like LinkedIn.
-4. Blog about your experience building your project. Writing about your workflow, technical choices, and talking through your code is a brilliant way to reinforce what you've learned. Great platforms to write on are [dev.to](https://dev.to/), [Hashnode](https://hashnode.com/), and [CodeNewbie](https://community.codenewbie.org/).
+## 🎨 Design System
 
-We provide templates to help you share your solution once you've submitted it on the platform. Please do edit them and include specific questions when you're looking for feedback.
+### Colors
 
-The more specific you are with your questions the more likely it is that another member of the community will give you feedback.
+- **Neutral Palette**: 900-0 scale for backgrounds and text
+- **Red Palette**: 700-400 scale for interactive elements
+- **Gradients**: Light and dark theme gradients
 
-## Got feedback for us?
+### Typography
 
-We love receiving feedback! We're always looking to improve our challenges and our platform. So if you have anything you'd like to mention, please email hi[at]frontendmentor[dot]io.
+- **Font Family**: Noto Sans
+- **Weights**: 400 (Regular), 500 (Medium), 700 (Bold)
+- **Base Size**: 16px
 
-This challenge is completely free. Please share it with anyone who will find it useful for practice.
+### Dark Mode Implementation
 
-**Have fun building!** 🚀
+The application features a sophisticated dark mode system with:
+
+- **Theme Persistence**: Saves user preference in localStorage
+- **System Detection**: Automatically detects OS theme preference
+- **Smooth Transitions**: CSS transitions for theme switching
+- **Icon Switching**: Sun/moon icons based on current theme
+
+## 🔧 Development
+
+### Frontend Development
+
+- Uses Vue 3 Composition API for reactive components
+- Pinia store manages extension data and API calls
+- Tailwind CSS utility classes for styling
+- TypeScript interfaces ensure type safety
+
+### Backend Development
+
+- Express.js with TypeScript
+- In-memory data storage (can be extended to database)
+- CORS configured for local development
+- RESTful API design
+
+### Available Scripts
+
+**Frontend (`/client`)**
+
+```bash
+npm run dev      # Start development server
+npm run build    # Build for production
+npm run preview  # Preview production build
+```
+
+**Backend (`/server`)**
+
+```bash
+npm run dev      # Start development server with nodemon
+npm run build    # Compile TypeScript to JavaScript
+npm start        # Start production server
+```
+
+## 🧪 Testing
+
+### API Testing
+
+You can test the API endpoints using tools like:
+
+- **Postman**: Import the collection from `/docs/postman-collection.json`
+- **cURL**: Command-line HTTP requests
+- **Browser DevTools**: Network tab for API calls
+
+### Example API Calls
+
+```bash
+# Get all extensions
+curl http://localhost:3000/api/extensions
+
+# Toggle extension status
+curl -X PATCH http://localhost:3000/api/extensions/:id \
+  -H "Content-Type: application/json" \
+  -d '{"isActive": false}'
+```
+
+## 🎯 Key Features in Detail
+
+### 1. Dark Mode System
+
+- **useDarkTheme Composable**: Centralized theme management
+- **CSS Custom Properties**: Theme-aware styling with Tailwind
+- **LocalStorage**: Persists user theme preference
+- **System Preference**: Respects OS dark/light mode settings
+
+### 2. Extension Management
+
+- **Real-time Toggle**: Instant status updates with API sync
+- **Filtering**: Dynamic filtering by extension status
+- **Remove Functionality**: Confirmation dialog before deletion
+- **Responsive Grid**: Adapts to different screen sizes
+
+### 3. State Management
+
+- **Pinia Store**: Centralized extension data
+- **API Integration**: Handles all HTTP requests
+- **Error Handling**: Graceful error states and user feedback
+- **Loading States**: Visual feedback during API calls
+
+## 📱 Responsive Design
+
+The application is fully responsive with:
+
+- **Mobile-first approach**
+- **Flexible grid layouts**
+- **Adaptive typography**
+- **Touch-friendly interactive elements**
+
+Breakpoints:
+
+- **Mobile**: 375px
+- **Tablet**: 768px
+- **Desktop**: 1440px
+
+## 🔄 Data Flow
+
+1. **Initial Load**: App fetches extensions from API
+2. **User Actions**: Toggle/remove triggers API calls
+3. **State Update**: Pinia store updates local state
+4. **UI Update**: Vue components reactively re-render
+5. **Theme Changes**: Dark mode toggles update CSS classes
+
+## 🚀 Deployment
+
+### Frontend Deployment
+
+1. Build the application: `npm run build`
+2. Deploy the `dist/` folder to any static hosting service:
+   - Vercel
+   - Netlify
+   - GitHub Pages
+   - AWS S3
+
+### Backend Deployment
+
+1. Build the TypeScript: `npm run build`
+2. Start the server: `npm start`
+3. Deploy to:
+   - Heroku
+   - Railway
+   - AWS EC2
+   - DigitalOcean
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create a feature branch: `git checkout -b feature/amazing-feature`
+3. Commit your changes: `git commit -m 'Add amazing feature'`
+4. Push to the branch: `git push origin feature/amazing-feature`
+5. Open a Pull Request
+
+## 📄 License
+
+This project is licensed under the MIT License - see the LICENSE file for details.
+
+## 🙏 Acknowledgments
+
+- **Frontend Mentor** for the design challenge
+- **Vue.js Team** for the amazing framework
+- **Tailwind CSS** for the utility-first CSS framework
+- **Express.js** for the robust backend framework
+
+## 📞 Support
+
+For support, please open an issue in the GitHub repository or contact the maintainers.
+
+---
+
+**Built with ❤️ using Vue 3, TypeScript, and Node.js**
