@@ -1,0 +1,13 @@
+[build]
+  # Folder tempat Netlify memulai proses build
+  base = "client"
+
+  # Perintah untuk membuild proyek Vue + Vite kamu
+  command = "npm run build"
+
+  # Folder hasil build yang akan di-publish oleh Netlify
+  publish = "dist"
+
+[build.environment]
+  # Opsional: Jika kamu butuh versi Node tertentu
+  NODE_VERSION = "20"
