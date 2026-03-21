@@ -27,7 +27,7 @@ export function useDarkMode() {
     // Watch for system theme changes
     window
       .matchMedia("(prefers-color-scheme: dark)")
-      .addEventListener("change", (e) => {
+      .addEventListener("change", () => {
         if (theme.value === "system") {
           applyTheme("system");
         }
