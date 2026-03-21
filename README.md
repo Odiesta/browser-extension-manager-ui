@@ -1,8 +1,14 @@
 # Browser Extension Manager - Full Stack Application
 
-![Browser Extension Manager UI](./preview.jpg)
+![Browser Extension Manager UI](./preview.png)
+
+---
+
+![Browser Extension Manager UI Dark](./preview-dark.png)
 
 A modern, full-stack browser extension management application built with Vue 3, Node.js, and TypeScript. This project implements a responsive UI for managing browser extensions with dark mode support, filtering capabilities, and real-time state management.
+
+Currently getting data from frontend. To get data from backend copy the content in useExtensionStoreServer.ts into useExtensionStore.ts or change the name of useExtensionStoreServer.ts into useExtensionStore.ts
 
 ## 🚀 Features
 
